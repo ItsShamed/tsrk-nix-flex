@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation rec {
     owner = "folke";
     repo = "tokyonight.nvim";
     rev = "v${version}";
-    hash = "sha256-4zfkv3egdWJ/GCWUehV0MAIXxsrGT82Wd1Qqj1SCGOk=";
+    hash = "sha256-kQsV0x8/ycFp3+S6YKyiKFsAG5taOdQmx/dMuDqGyEQ=";
   };
 
   installPhase = ''
