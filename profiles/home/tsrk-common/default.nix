@@ -9,6 +9,7 @@
 {
   pkgs,
   lib,
+  config,
   ...
 }:
 
@@ -202,6 +203,12 @@
   programs.rbw = {
     enable = lib.mkDefault true;
     settings.pinentry = lib.mkDefault pkgs.pinentry-gnome3;
+  };
+
+  programs.thunderbird.profiles."${config.home.username}".feedAccounts = {
+    news = { };
+    blogs = { };
+    tech = { };
   };
 
   home.sessionPath = [
