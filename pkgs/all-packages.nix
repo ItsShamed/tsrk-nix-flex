@@ -12,6 +12,7 @@
   extrabold = ./applications/audio/extrabold;
   fluctus = ./applications/audio/fluctus;
   regency = ./applications/audio/regency;
+  splicedd = ./applications/audio/splicedd;
 
   ### Productivity
   notion-app = ./applications/productivity/notion-app;

@@ -23,6 +23,7 @@ in
     overlay-regency
     overlay-extrabold
     overlay-fluctus
+    overlay-splicedd
   ];
   options = {
     tsrk.packages = {
@@ -56,6 +57,7 @@ in
           regency.install = true;
           extrabold.install = true;
           fluctus.install = true;
+          splicedd.install = true;
         };
       })
     ]
