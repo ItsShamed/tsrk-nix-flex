@@ -4,7 +4,7 @@
 
 # SPDX-License-Identifier: MIT
 
-{ self, pkgSet, ... }:
+{ self, ... }:
 
 {
   config,
@@ -15,7 +15,7 @@
 
 let
   cfg = config.tsrk.packages.music-production;
-  inherit (pkgSet.${pkgs.stdenv.hostPlatform.system}) pkgsUnstable;
+  arch = pkgs.stdenv.hostPlatform.qemuArch;
 in
 {
   imports = with self.homeManagerModules; [
@@ -40,12 +40,15 @@ in
         home.packages = with pkgs; [
           furnace
           zenity # Needed for furnace apparently
-          pkgsUnstable.reaper # TODO: Remove when 7.55 is released
-          reaper-reapack-extension
+          reaper
           yabridge
           yabridgectl
           (lib.hiPrio wineWow64Packages.yabridge)
         ];
+        xdg.configFile."REAPER/UserPlugins/reaper_reapack-${arch}.so".source =
+          "${pkgs.reaper-reapack-extension}/UserPlugins/reaper_reapack-${arch}.so";
+        xdg.configFile."REAPER/UserPlugins/reaper_sws-${arch}.so".source =
+          "${pkgs.reaper-sws-extension}/UserPlugins/reaper_sws-${arch}.so";
       }
       (lib.mkIf cfg.plugins.enable {
         home.packages = with pkgs; [
