@@ -45,10 +45,14 @@ in
           yabridgectl
           (lib.hiPrio wineWow64Packages.yabridge)
         ];
-        xdg.configFile."REAPER/UserPlugins/reaper_reapack-${arch}.so".source =
-          "${pkgs.reaper-reapack-extension}/UserPlugins/reaper_reapack-${arch}.so";
-        xdg.configFile."REAPER/UserPlugins/reaper_sws-${arch}.so".source =
-          "${pkgs.reaper-sws-extension}/UserPlugins/reaper_sws-${arch}.so";
+        xdg.configFile."REAPER/UserPlugins/reaper_reapack-${arch}.so" = {
+          source = "${pkgs.reaper-reapack-extension}/UserPlugins/reaper_reapack-${arch}.so";
+          force = true;
+        };
+        xdg.configFile."REAPER/UserPlugins/reaper_sws-${arch}.so" = {
+          source = "${pkgs.reaper-sws-extension}/UserPlugins/reaper_sws-${arch}.so";
+          force = true;
+        };
       }
       (lib.mkIf cfg.plugins.enable {
         home.packages = with pkgs; [
