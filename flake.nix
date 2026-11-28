@@ -138,8 +138,8 @@
             (import ./pkgs/as-overlays.nix) // (import ./overlays commonArgs);
           allOverlays =
             self: super:
-            builtins.attrValues (
-              builtins.mapAttrs (_: overlay: overlay self super) baseOverlays
+            lib.lists.foldl' (prev: o: prev // o) { } (
+              lib.mapAttrsToList (_: overlay: overlay self super) baseOverlays
             );
         in
         {
