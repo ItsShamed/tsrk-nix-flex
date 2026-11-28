@@ -56,13 +56,13 @@ in
           imports = [ homeManagerModules.external-packages ];
 
           config = lib.mkMerge [
-            (lib.mkIf options.nixpkgs.overlays.visible {
+            (lib.mkIf (options.nixpkgs.overlays.visible or false) {
               nixpkgs.overlays = [ v ];
               # If overlays are enabled, overlaid package is already into the
               # module's pkgs instance
               tsrk.meta.externalPackages.${n}.packages = pkgs.${n};
             })
-            (lib.mkIf (!options.nixpkgs.overlays.visible) {
+            (lib.mkIf (!(options.nixpkgs.overlays.visible or false)) {
               tsrk.meta.externalPackages.${n}.packages = injectedPackages;
             })
           ];
