@@ -20,6 +20,7 @@ in
 {
   imports = with self.homeManagerModules; [
     overlay-apricot
+    overlay-reaper
     overlay-regency
     overlay-extrabold
     overlay-fluctus
@@ -40,7 +41,6 @@ in
         home.packages = with pkgs; [
           furnace
           zenity # Needed for furnace apparently
-          reaper
           yabridge
           yabridgectl
           (lib.hiPrio wineWow64Packages.yabridge)
@@ -57,6 +57,7 @@ in
         ];
         tsrk.extPkgs = {
           apricot.install = true;
+          reaper.install = true;
           regency.install = true;
           extrabold.install = true;
           fluctus.install = true;

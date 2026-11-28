@@ -7,6 +7,7 @@
 [
   ./bitwarden
   ./lix-compat
+  ./reaper
   ./retroarch
   ./rofi-power-menu
   ./sound-theme-freedesktop
