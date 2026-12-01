@@ -4,6 +4,8 @@
 
 # SPDX-License-Identifier: MIT
 
+{ self, ... }:
+
 {
   pkgs,
   lib,
@@ -12,6 +14,8 @@
 }:
 
 {
+
+  imports = [ self.homeManagerModules.overlay-thunar ];
 
   options = {
     tsrk.packages.desktop = {
@@ -35,12 +39,13 @@
       iosevka
       meslo-lgs-nf
       libreoffice
-      thunar
       ranger
 
       # PDF Readers
       zathura # TODO: Make HM Module
       evince
     ];
+
+    tsrk.extPkgs.thunar.install = true;
   };
 }

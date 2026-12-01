@@ -13,5 +13,6 @@
   ./sound-theme-freedesktop
   ./sddm
   ./sshfs
+  ./thunar
   ./unofficial-homestuck-collection
 ]
