@@ -140,20 +140,27 @@
   };
 
   # TODO: Remove this when it will be wired (hopefully one day)
-  services.udev.packages = with pkgs; [
-    (writeTextDir "etc/udev/rules.d/81-wowlan.rules" ''
-      ACTION=="add", SUBSYSTEM=="net", KERNEL=="wl*", RUN+="${lib.getExe pkgs.iw} phy0 wowlan enable magic-packet"
-    '')
-    # This prevent locking up when suspending
-    (writeTextDir "etc/udev/rules.d/14-fix-broken-xhci" ''
-      ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1022", ATTR{device}=="0x14e3", ATTR{power/wakeup}="disabled"
-    '')
-    (writeTextDir "etc/udev/rules.d/70-lc87.rules" ''
-      KERNEL=="hidraw*", ATTRS{idVendor}=="056a", TAG+="uaccess"
-      SUBSYSTEM=="usb", ATTR{idVendor}=="0ac3", TAG+="uaccess"
-    '')
-    sane-airscan
-  ];
+  services.udev.packages =
+    let
+      disableXHC0 = pkgs.writeShellScript "disable-xhc0" ''
+        echo XHC0 > /proc/acpi/wakeup
+      '';
+    in
+    with pkgs;
+    [
+      # (writeTextDir "etc/udev/rules.d/81-wowlan.rules" ''
+      #   ACTION=="add", SUBSYSTEM=="net", KERNEL=="wl*", RUN+="${lib.getExe pkgs.iw} phy0 wowlan enable magic-packet"
+      # '')
+      # This prevent locking up when suspending
+      (writeTextDir "etc/udev/rules.d/14-fix-broken-xhci" ''
+        ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1022", ATTR{device}=="0x14e3", RUN+="${disableXHC0}"
+      '')
+      (writeTextDir "etc/udev/rules.d/70-lc87.rules" ''
+        KERNEL=="hidraw*", ATTRS{idVendor}=="056a", TAG+="uaccess"
+        SUBSYSTEM=="usb", ATTR{idVendor}=="0ac3", TAG+="uaccess"
+      '')
+      sane-airscan
+    ];
 
   services.displayManager.sddm.wayland.enable = true;
 
