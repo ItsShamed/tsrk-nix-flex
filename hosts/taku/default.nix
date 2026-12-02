@@ -89,10 +89,9 @@
     ];
   };
 
-  hardware.logitech.wireless = {
-    enable = true;
-    enableGraphical = true;
-  };
+  hardware.logitech.wireless.enable = true;
+
+  programs.solaar.enable = true;
 
   tsrk.gns3.enable = true;
 
@@ -163,20 +162,6 @@
     ];
 
   services.displayManager.sddm.wayland.enable = true;
-
-  boot.initrd.network = {
-    enable = true;
-    ssh = {
-      enable = true;
-      authorizedKeys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPL8iPsWQkF5FLBzr6q5MlLWkUCTskIhelkSkKeTJC16 cardno:33_753_805"
-      ];
-      hostKeys = [
-        "/etc/secrets/initrd/ssh_host_rsa_key"
-        "/etc/secrets/initrd/ssh_host_ed25519_key"
-      ];
-    };
-  };
 
   hardware.amdgpu.zluda.enable = true;
 

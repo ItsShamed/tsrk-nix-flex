@@ -50,7 +50,6 @@ in
           alsa.enable = true;
           alsa.support32Bit = true;
           pulse.enable = true;
-          jack.enable = true;
 
           extraConfig = {
             pipewire."10-clock-rate" = {
@@ -71,20 +70,15 @@ in
           };
         };
 
-        # 2024-12-01: sound.mediaKeys has been removed in 24.11
-        # TODO: find how much effect this had in 24.05 and how to cope around it
-        # sound.mediaKeys.enable = lib.mkDefault true;
-
         security.rtkit.enable = true;
 
         environment.systemPackages = with pkgs; [
-          pavucontrol
-          pa_applet
           paprefs
           easyeffects
           qpwgraph
           pwvucontrol
           pulsemeeter
+          pipewire.jack
         ];
       }
       (lib.mkIf cfg.useRTScheduling {

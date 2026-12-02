@@ -16,10 +16,8 @@
 let
   cfg = config.tsrk.polybar;
   polybarModules = modulesNames: lib.strings.concatStringsSep " " modulesNames;
-  polybar-mpris = config.tsrk.extPkgs.polybar-mpris.firstPackage;
 in
 {
-  imports = with self.homeManagerModules; [ overlay-polybar-mpris ];
 
   options = {
     tsrk.polybar = {
@@ -62,9 +60,6 @@ in
           default = "ADP1";
           example = "ACAD";
         };
-      };
-      mpris = {
-        enable = lib.options.mkEnableOption "MPRIS display";
       };
     };
   };
@@ -152,7 +147,6 @@ in
                 ++ (lib.lists.optional (cfg.battery.enable) "battery")
                 ++ (lib.lists.optional (cfg.wlanInterfaceName != null) "wifi")
                 ++ (lib.lists.optional (cfg.ethInterfaceName != null) "eth")
-                ++ (lib.lists.optional (cfg.mpris.enable) "mpris")
               )
             );
           };
@@ -402,12 +396,6 @@ in
             spacing = 4;
             size = "50%";
           };
-        };
-
-        "module/mpris" = {
-          type = "custom/script";
-          tail = true;
-          exec = "${polybar-mpris}/bin/polybar-mpris bar";
         };
       };
     };

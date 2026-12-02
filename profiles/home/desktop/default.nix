@@ -83,8 +83,9 @@
 
     qt = {
       enable = true;
-      platformTheme.name = "gtk";
-      style.name = "gtk2";
+      platformTheme.name = "gtk3";
+      # TODO: uhhhh wtf how am I supposed to style with GTK now
+      style.name = "adwaita";
     };
   };
 }

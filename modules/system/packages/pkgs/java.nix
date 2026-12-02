@@ -47,9 +47,7 @@ let
         ''
           The following extra JDKs are available:
 
-          ${lib.strings.concatLines (
-            builtins.map (pkg: "  - ${pkg}") cfg.jdk.extraPackages
-          )}''
+          ${lib.strings.concatLines (map (pkg: "  - ${pkg}") cfg.jdk.extraPackages)}''
       else
         "No extra JDKs are available."
     }
@@ -63,9 +61,9 @@ in
 
       ide = {
         enable = lib.options.mkEnableOption "the Java IDE.";
-        package = lib.options.mkPackageOption pkgs.jetbrains "Java IDE" {
-          default = [ "idea" ];
-          example = "pkgs.jetbrains.idea-community"; # hint: you also have pkgs.eclipses.eclipse-java for those insane enough to use that
+        package = lib.options.mkPackageOption pkgs "Java IDE" {
+          default = [ "intellij-idea" ];
+          example = "pkgs.intellij-idea-oss"; # hint: you also have pkgs.eclipses.eclipse-java for those insane enough to use that
         };
       };
 
@@ -98,7 +96,7 @@ in
 
   config = lib.mkIf cfg.enable {
 
-    assertions = builtins.map (package: {
+    assertions = map (package: {
       assertion = isJDK package;
       message = "${package} is not a valid JDK pacakge.";
     }) cfg.jdk.extraPackages;

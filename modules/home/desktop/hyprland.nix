@@ -303,8 +303,6 @@ in
 
         background.path = "${cfg.backgrounds.lockscreen}";
 
-        debug.disable_logs = lib.mkDefault false;
-
         shape = {
           color = "rgba(0, 0, 0, 0.75)";
           rounding = 0;
@@ -584,6 +582,12 @@ in
             gaps_out = 10;
             gaps_workspaces = 10;
             resize_on_border = true;
+          };
+
+          debug = {
+            disable_logs = lib.mkDefault false;
+            disable_time = lib.mkDefault false;
+            enable_stdout_logs = true;
           };
 
           decoration = {

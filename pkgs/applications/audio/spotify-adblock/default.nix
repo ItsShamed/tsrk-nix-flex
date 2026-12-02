@@ -13,15 +13,15 @@
   spotify,
 }:
 
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "spotify-adblock";
-  version = "1.0.3-patched";
+  version = "1.1.1";
 
   src = fetchFromGitHub {
     owner = "abba23";
-    repo = pname;
-    rev = "8e0312d6085a6e4f9afeb7c2457517a75e8b8f9d";
-    hash = "sha256-nwiX2wCZBKRTNPhmrurWQWISQdxgomdNwcIKG2kSQsE=";
+    repo = finalAttrs.pname;
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-R1xM/a+EzFd3I94EVCphbW+M114x6CtIeCOi9Fd9tpc=";
   };
 
   patches = [
@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
     substituteAllInPlace src/lib.rs
   '';
 
-  cargoHash = "sha256-oGpe+kBf6kBboyx/YfbQBt1vvjtXd1n2pOH6FNcbF8M=";
+  cargoHash = "sha256-gxGetdqaoJa/ZF1VnW6UXJyJfLBGZxZnyKpT/Qk/8Og=";
 
   nativeBuildInputs = [
     makeBinaryWrapper
@@ -61,4 +61,4 @@ rustPlatform.buildRustPackage rec {
     mainProgram = "spotify";
     platforms = platforms.linux;
   };
-}
+})

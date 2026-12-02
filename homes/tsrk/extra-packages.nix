@@ -13,7 +13,7 @@
     jetbrains.webstorm
     dotnet-sdk_8
     mono
-    jetbrains.rider
+    rider
   ];
 
   home.sessionVariables = {

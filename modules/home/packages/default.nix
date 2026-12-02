@@ -14,7 +14,7 @@ args:
   imports = [
     ./compat.nix
     ./core.nix
-    (lib.modules.importApply ./desktop.nix args)
+    ./desktop.nix
     ./dev.nix
     (lib.modules.importApply ./games.nix args)
     ./media.nix

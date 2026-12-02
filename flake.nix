@@ -10,7 +10,7 @@
   '';
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgsUnstable.url = "nixpkgs/nixos-unstable";
     nixpkgs_teleport_15.url = "github:nixos/nixpkgs?rev=8125d74e21449e7ba702af890297a8bb9dc5f273";
     # nixpkgsMaster.url = "github:NixOS/nixpkgs/master";
@@ -36,11 +36,11 @@
     nixos-hardware.url = "nixos-hardware";
 
     home-manager = {
-      url = "home-manager/release-26.05";
+      url = "home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
 
     agenix.url = "github:ryantm/agenix";
     git-hooks.url = "github:cachix/git-hooks.nix";

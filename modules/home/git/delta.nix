@@ -59,7 +59,7 @@ in
             path = "${tokyonight-extras}/delta/tokyonight_day.gitconfig";
           }
         ];
-        programs.git.delta.options.syntax-theme = cfg.themes.light;
+        programs.delta.options.syntax-theme = cfg.themes.light;
       };
       dark.configuration = {
         programs.git.includes = [
@@ -67,7 +67,7 @@ in
             path = "${tokyonight-extras}/delta/tokyonight_storm.gitconfig";
           }
         ];
-        programs.git.delta.options.syntax-theme = cfg.themes.dark;
+        programs.delta.options.syntax-theme = cfg.themes.dark;
       };
     };
   };

@@ -1,25 +1,27 @@
-From b3d0b0911bc3c7daf210fe4290884feb005ba7d3 Mon Sep 17 00:00:00 2001
+From 6783d9096c203de9f5961cfc71ef6a35a350f713 Mon Sep 17 00:00:00 2001
 From: "tsrk." <tsrk@tsrk.me>
-Date: Fri, 21 Nov 2025 10:45:37 +0100
-Subject: [PATCH] chore: add nix packaging
+Date: Wed, 2 Dec 2026 03:31:13 +0100
+Subject: [PATCH] Scan Nix generated config dir at compile time
 
 Signed-off-by: tsrk. <tsrk@tsrk.me>
 ---
- src/lib.rs | 1 +
- 1 file changed, 1 insertion(+)
+ src/config.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/src/lib.rs b/src/lib.rs
-index f804a37..2ab9509 100644
---- a/src/lib.rs
-+++ b/src/lib.rs
-@@ -46,6 +46,7 @@ lazy_static! {
-                 #[allow(deprecated)] // std::env::home_dir() is only broken on Windows
-                 Err(_) => PathBuf::from(env::home_dir().unwrap()).join(".config")
-             }.join("spotify-adblock/config.toml"),
-+            PathBuf::from("@out@/etc/spotify-adblock/config.toml"),
-             PathBuf::from("/etc/spotify-adblock/config.toml"),
-         ];
+diff --git a/src/config.rs b/src/config.rs
+index c39d92c..f7372ba 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -29,7 +29,8 @@ fn load_config() -> Config {
  
+ fn find_config() -> Option<PathBuf> {
+     let relative_config_path = PathBuf::from(RELATIVE_CONFIG_DIR).join(CONFIG_NAME);
+-    [dirs::config_dir(), Some(PathBuf::from(GLOBAL_CONFIG_DIR))]
++    let nix_config_dir = PathBuf::from(env!("out")).join("etc");
++    [Some(nix_config_dir), dirs::config_dir(), Some(PathBuf::from(GLOBAL_CONFIG_DIR))]
+         .into_iter()
+         .flatten()
+         .map(|config_dir| config_dir.join(&relative_config_path))
 -- 
-2.50.1
+2.54.0
 

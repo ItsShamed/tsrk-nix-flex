@@ -6,7 +6,6 @@
 
 {
   inputs,
-  self,
   ...
 }:
 
@@ -21,10 +20,6 @@ let
   gaming = inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
-  imports = with self.homeManagerModules; [
-    overlay-unofficial-homestuck-collection
-  ];
-
   options = {
     tsrk.packages.games = {
       enable = lib.options.mkEnableOption "tsrk's gaming bundle";
@@ -39,15 +34,13 @@ in
       ''
     ];
 
-    # TODO: Figure out why Ruffle is breaking on Electron 41
-    tsrk.extPkgs.unofficial-homestuck-collection.install = true;
-
     home.packages = with pkgs; [
       gaming.osu-lazer-bin
       typespeed
       tetrio-desktop
       gaming.wine-ge
-      # unofficial-homestuck-collection
+      # TODO: Figure out why Ruffle is breaking on Electron 41
+      unofficial-homestuck-collection
     ];
   };
 }

@@ -28,11 +28,11 @@ in
           large_text = "$album";
           small_image = "https://www.musicpd.org/logo.png";
         };
+        Bling.mmkeys = lib.mkDefault true;
       };
     };
     services.mpdris2 = {
       enable = lib.mkDefault true;
-      multimediaKeys = lib.mkDefault true;
     };
     programs.rmpc.enable = lib.mkDefault true;
     services.mpd = {

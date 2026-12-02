@@ -21,7 +21,6 @@
     environment.systemPackages = with pkgs; [
       fuse
       fuse3
-      fuseiso
       sshfs
 
       ntfs3g # To transfer Windows backups

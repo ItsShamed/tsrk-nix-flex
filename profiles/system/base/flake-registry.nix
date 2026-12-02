@@ -60,7 +60,7 @@
           rollingVersions version
         );
     in
-    nixpkgsIndirections "26.05"
+    nixpkgsIndirections "26.11"
     // {
       "nixpkgs-unstable" = channelIndirection "nixpkgs-unstable";
       "nixos-unstable" = channelIndirection "nixos-unstable";

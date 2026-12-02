@@ -11,4 +11,6 @@
   "electron-39.8.10"
   # TODO: Erm, well it's the death of UHC isn't it?
   "electron-40.10.5"
+  # TODO: wtffffffff JetBrains is ai medias………………………………………
+  "rider-2026.2.4"
 ]

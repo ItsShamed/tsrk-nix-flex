@@ -34,12 +34,12 @@
         rofi-calc
       ];
       theme = "${config.tsrk.extPkgs.rofi-themes-collection.firstPackage}/simple-tokyonight.rasi";
-      terminal = (
-        self.lib.mkIfElse (config.programs.kitty.enable
-        ) "kitty" "${pkgs.alacritty}/bin/alacritty"
-      );
-      location = "center";
-      extraConfig = {
+      settings = {
+        location = 0;
+        terminal = (
+          self.lib.mkIfElse (config.programs.kitty.enable
+          ) "kitty" "${pkgs.alacritty}/bin/alacritty"
+        );
         modi = "drun,run";
         font = "Iosevka Nerd Font 12";
         show-icons = true;

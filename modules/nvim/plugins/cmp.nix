@@ -56,7 +56,7 @@ let
 
       luaMappings = helpers.toLuaObject mappings;
 
-      wrapped = lists.fold (
+      wrapped = lists.foldr (
         presetName: prevString: "cmp.mapping.preset.${presetName}(${prevString})"
       ) luaMappings [ ];
     in

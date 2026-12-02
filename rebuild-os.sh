@@ -42,6 +42,10 @@ fi
 rebuild_command="$1"
 shift 1
 
+does_activate() {
+  [ "$rebuild_command" = "switch" ] || [ "$rebuild_command" = "test" ]
+}
+
 nix_host="$1"
 shift 1
 
@@ -49,9 +53,9 @@ NIX_SSHOPTS="-i $HOME/.ssh/id_ed25519"
 export NIX_SSHOPTS
 
 nh_ os "$rebuild_command" -H "$nix_host" --diff always \
-    -k --show-activation-logs -- "$@"
+    -k $(does_activate && echo --show-activation-logs || true) -- "$@"
 
-if [ "$rebuild_command" != "switch" ] && [ "$rebuild_command" != "test" ]; then
+if ! does_activate; then
   # Return early if not switching nor testing
   exit 0
 fi

@@ -18,9 +18,11 @@
   };
 
   config = lib.mkIf config.tsrk.containers.enable {
-    virtualisation.containers.registries.search = [
-      "docker.io"
-      "ghcr.io"
-    ];
+    virtualisation.containers.registries.settings = {
+      unqualified-search-registries = [
+        "docker.io"
+        "quay.io"
+      ];
+    };
   };
 }

@@ -28,7 +28,7 @@ in
       ide = {
         enable = lib.options.mkEnableOption "the .NET IDE";
 
-        package = lib.options.mkPackageOption pkgs.jetbrains ".NET IDE" {
+        package = lib.options.mkPackageOption pkgs ".NET IDE" {
           default = [ "rider" ]; # Sorry not sorry, school free license is yummy
         };
       };

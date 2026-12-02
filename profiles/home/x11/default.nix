@@ -40,7 +40,6 @@
       picom.enable = lib.mkDefault true;
       rofi.enable = lib.mkDefault true;
       xsettingsd.enable = lib.mkDefault true;
-      polybar.mpris.enable = lib.mkDefault true;
     };
   };
 }
