@@ -21,11 +21,9 @@
   config = {
     tsrk = {
       syshud.enable = lib.mkDefault true;
-      hyprland = {
-        backgrounds = {
-          light = ./files/cirnix-bg-light.png;
-          dark = ./files/cirnix-bg-dark.png;
-        };
+      awww.backgrounds = {
+        light = ./files/cirnix-bg-light.png;
+        dark = ./files/cirnix-bg-dark.png;
       };
       xsettingsd = {
         enable = lib.mkDefault true;

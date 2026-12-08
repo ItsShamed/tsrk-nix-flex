@@ -5,6 +5,7 @@
 # SPDX-License-Identifier: MIT
 
 [
+  ./desktop/awww.nix
   ./desktop/darkman.nix
   ./desktop/dunst.nix
   ./desktop/fcitx5.nix
@@ -13,6 +14,7 @@
   ./desktop/gammastep.nix
   { path = ./desktop/gtk.nix; }
   { path = ./desktop/hyprland.nix; }
+  ./desktop/hyprlock.nix
   { path = ./desktop/i3.nix; }
   ./desktop/kitty.nix
   ./desktop/mpd.nix
@@ -22,6 +24,7 @@
   { path = ./desktop/polybar.nix; }
   { path = ./desktop/rofi.nix; }
   ./desktop/screenkey.nix
+  ./desktop/swayidle.nix
   ./desktop/syshud.nix
   ./desktop/thunderbird.nix
   ./desktop/xdg.nix
