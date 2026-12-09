@@ -212,12 +212,12 @@ in
                     {
                       "media.class" = "Stream/Output/Audio";
                       "node.virtual" = "true";
-                      "target.object" = "~alsa_output\.usb-Focusrite_Scarlett_18i8.*";
+                      "target.object" = "~alsa_output\\.usb-Focusrite_Scarlett_18i8.*";
                     }
                     {
                       "media.class" = "Stream/Input/Audio";
                       "node.virtual" = "true";
-                      "target.object" = "~alsa_input\.usb-Focusrite_Scarlett_18i8.*";
+                      "target.object" = "~alsa_input\\.usb-Focusrite_Scarlett_18i8.*";
                     }
                   ];
                   actions.set-permissions = "-";
@@ -228,7 +228,7 @@ in
           "access.rules" = [
             {
               matches = [
-                { "application.name" = "!~\.?qpwgraph(-wrapped)?"; }
+                { "application.name" = "!~\\.?qpwgraph(-wrapped)?"; }
               ];
               actions = {
                 update-props = {

@@ -81,7 +81,7 @@ in
   config = lib.mkIf cfg.enable {
     tsrk.sessionTargets.enable = lib.mkDefault true;
 
-    wayland.windowManager.niri = {
+    wayland.windowManager.niri = lib.traceVal {
       # Systemd package should be installed in system-wide configuration
       systemd.enable = !(nixosConfig.programs.niri.enable or false);
       extraConfig = lib.mkBefore ''include "${./static-config.kdl}"'';
