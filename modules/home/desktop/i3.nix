@@ -616,7 +616,7 @@ let
     })
 
     (lib.mkIf (!config.tsrk.i3.epitaRestrictions) {
-      systemd.user.betterlockscreen = {
+      systemd.user.services.betterlockscreen = {
         Unit = {
           ConditionEnvironment = [
             "|XDG_SESSION_TYPE=x11"
