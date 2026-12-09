@@ -38,7 +38,7 @@ in
     };
   };
 
-  config = lib.mkIf {
+  config = lib.mkIf cfg.enable {
     services.awww.enable = lib.mkDefault true;
 
     systemd.user.services.awww.Service.ExecStartPost = lib.escapeShellArgs [
