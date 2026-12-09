@@ -111,11 +111,6 @@ in
       };
     };
 
-    # HACK: This allows us to let Home-Manager do the file generation for us and
-    # we just have to change the target to make it a drop in, uryu :3
-    xdg.configFile."systemd/user/niri.service".target =
-      "systemd/user/niri.d/00-session-target.conf";
-
     home.packages = with pkgs; [
       # Pornelius Hubert
       nirius
