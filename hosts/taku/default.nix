@@ -14,8 +14,8 @@
 {
   imports = [
     self.nixosModules.profile-tsrk-common
+    self.nixosModules.profile-graphical-wayland
     self.nixosModules.gamescope
-    self.nixosModules.hyprland
     self.nixosModules.gns3
     self.nixosModules.amdgpu
     (self.lib.generateFullUser "tsrk" {
@@ -46,8 +46,6 @@
     gaming.enable = true;
     android.enable = true;
   };
-
-  tsrk.hyprland.enable = true;
 
   tsrk.sound = {
     focusriteSupport = true;
