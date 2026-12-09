@@ -10,9 +10,11 @@ input {
     keyboard {
         xkb {
             layout "us_qwerty"
+            options "lv3:ralt_switch"
         }
+        repeat-delay 244
+        repeat-rate 45
     }
-
     warp-mouse-to-focus
 }
 
