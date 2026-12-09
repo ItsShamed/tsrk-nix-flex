@@ -8,7 +8,9 @@
 
 input {
     keyboard {
-        layout "us_qwerty"
+        xkb {
+            layout "us_qwerty"
+        }
     }
 
     warp-mouse-to-focus
