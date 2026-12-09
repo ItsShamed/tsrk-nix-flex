@@ -61,7 +61,7 @@ window-rule {
     match title="^sudo"
     match app-id="gcr-prompter$"
 
-    block-out-from "screencast" kind="hide"
+    block-out-from "screencast" // TODO: make them kind="hide" when releaed
 }
 
 window-rule {
