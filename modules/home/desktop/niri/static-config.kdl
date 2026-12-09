@@ -74,11 +74,13 @@ binds {
 
     Mod+Alt+L hotkey-overlay-title="Lock Session" { spawn "loginctl" "lock-session"; }
 
-    XF86TouchpadToggle repeat=false { toggle-touchpad; }
+    // TODO: Uncomment this on next release
+    // XF86TouchpadToggle repeat=false { toggle-touchpad; }
 
-    Mod {
-        release { toggle-overview; }
-    }
+    // TODO: Uncomment this on next release
+    // Super {
+    //     release { toggle-overview; }
+    // }
 
     Mod+Shift+Q repeat=false { close-window; }
     Alt+F4 repeat=false { close-window; }
@@ -133,10 +135,11 @@ binds {
     Mod+Ctrl+U         { move-column-to-workspace-down; }
     Mod+Ctrl+I         { move-column-to-workspace-up; }
 
-    Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
-    Mod+Ctrl+Shift+Page_Up   { move-column-to-new-workspace-above; }
-    Mod+Ctrl+Shift+U         { move-column-to-new-workspace-below; }
-    Mod+Ctrl+Shift+I         { move-column-to-new-workspace-above; }
+    // TODO: Un comment this on next release
+    // Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
+    // Mod+Ctrl+Shift+Page_Up   { move-column-to-new-workspace-above; }
+    // Mod+Ctrl+Shift+U         { move-column-to-new-workspace-below; }
+    // Mod+Ctrl+Shift+I         { move-column-to-new-workspace-above; }
 
     Mod+Shift+Page_Down { move-workspace-down; }
     Mod+Shift+Page_Up   { move-workspace-up; }
