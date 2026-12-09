@@ -18,6 +18,10 @@ input {
     warp-mouse-to-focus
 }
 
+cursor {
+    xcursor-size 48
+}
+
 layout {
     gaps 10
     center-focused-column "on-overflow"
