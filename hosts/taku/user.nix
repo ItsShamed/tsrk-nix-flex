@@ -22,15 +22,24 @@ in
     overlay-xivlauncher-rb
   ];
 
-  wayland.windowManager.hyprland.settings = {
-    monitor = {
-      output = "DP-2";
-      mode = "1920x1080@165";
-      position = "0x0";
-      scale = 1;
-    };
-    config.input.kb_layout = "us_qwerty-fr";
-  };
+  services.kanshi.settings = [
+    {
+      output = {
+        criteria = "iiyama Corporation PL2470H 0x30373731";
+        alias = "main";
+        mode = "1920x1080@165Hz";
+        scale = 1.0;
+      };
+    }
+    {
+      profile = {
+        name = "main";
+        outputs = [
+          { criteria = "$main"; }
+        ];
+      };
+    }
+  ];
 
   tsrk = {
     packages = {

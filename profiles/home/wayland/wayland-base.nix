@@ -31,6 +31,8 @@
       swayidle.enable = lib.mkDefault true;
     };
 
+    services.kanshi.enable = lib.mkDefault true;
+
     xdg.configFile."uwsm/env" = {
       text = ''
         # Unset GTK_IM_MODULE for Fcitx to work optimally
