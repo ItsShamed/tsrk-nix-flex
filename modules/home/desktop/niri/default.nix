@@ -116,6 +116,27 @@ in
       };
     };
 
+    specialisation = {
+      light.configuration = {
+        wayland.windowManager.niri.settings = {
+          layout = {
+            inactive-color = "#e1e2e7";
+            active-color = "#3760bf";
+            urgent-color = "#c64343";
+          };
+        };
+      };
+      dark.configuration = {
+        wayland.windowManager.niri.settings = {
+          layout = {
+            inactive-color = "#24283b";
+            active-color = "#c0caf5";
+            urgent-color = "#db4b4b";
+          };
+        };
+      };
+    };
+
     home.packages = with pkgs; [
       # Pornelius Hubert
       nirius
