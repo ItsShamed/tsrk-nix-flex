@@ -88,7 +88,7 @@ in
       extraConfig = lib.mkBefore ''include "${./static-config.kdl}"'';
       settings = {
         binds = {
-          "Mod+Enter" = {
+          "Mod+Return" = {
             _props.hotkey-overlay-title = "Open Terminal: kitty";
             spawn = [
               "${launch}"
