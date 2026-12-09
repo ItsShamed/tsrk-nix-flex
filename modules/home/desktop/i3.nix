@@ -55,11 +55,16 @@ let
         # darkman
         systemctl --user stop darkman &
       '')
-      (lib.strings.optionalString config.tsrk.i3.useLogind ''
-        # i3lock service
-        # This service runs when the lock.target is reach and before sleeping
-        systemctl --user stop i3lock &
-      '')
+      /*
+        Apparently useLogind was a thing that I declared but I see no trace of it
+        怖い
+
+        (lib.strings.optionalString config.tsrk.i3.useLogind ''
+          # i3lock service
+          # This service runs when the lock.target is reach and before sleeping
+          systemctl --user stop i3lock &
+        '')
+      */
       (lib.strings.optionalString config.programs.eww.enable ''
         # eww daemon
         (systemctl --user stop eww-mpris-watcher
@@ -119,11 +124,15 @@ let
           systemctl --user enable --now darkman &
         fi
       '')
-      (lib.strings.optionalString config.tsrk.i3.useLogind ''
-        # i3lock service
-        # This service runs when the lock.target is reached and before sleeping
-        systemctl --user enable i3lock &
-      '')
+      /*
+        Uhhhh
+
+        (lib.strings.optionalString config.tsrk.i3.useLogind ''
+          # i3lock service
+          # This service runs when the lock.target is reached and before sleeping
+          systemctl --user enable i3lock &
+        '')
+      */
       (lib.strings.optionalString config.programs.eww.enable ''
         # eww daemon
         if systemctl --user is-active eww; then
