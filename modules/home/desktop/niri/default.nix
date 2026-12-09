@@ -98,11 +98,15 @@ in
 
           "Mod+D" = {
             _props.hotkey-overlay-title = "Launch a program";
-            spawn = [
+            spawn = lib.flatten [
               "${menu}"
               (
                 if config.programs.rofi.enable then
-                  "rofi -show drun"
+                  [
+                    "rofi"
+                    "-show"
+                    "drun"
+                  ]
                 else
                   "${lib.getExe' pkgs.bemenu "bemenu-run"}"
               )
