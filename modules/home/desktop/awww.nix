@@ -47,6 +47,12 @@ in
       cfg.backgrounds.default
     ];
 
+    systemd.user.services.darkman = {
+      Unit = {
+        After = [ "awww.service" ];
+      };
+    };
+
     services.darkman = {
       darkModeScripts.awww = ''
         export AWWW_TRANSITION=bottom
