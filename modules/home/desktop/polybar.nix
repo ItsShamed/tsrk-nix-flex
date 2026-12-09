@@ -399,5 +399,14 @@ in
         };
       };
     };
+
+    systemd.user.services.polybar = {
+      Unit = {
+        ConditionEnvironment = [
+          "|XDG_SESSION_TYPE=x11"
+          "!WAYLAND_DISPLAY"
+        ];
+      };
+    };
   };
 }

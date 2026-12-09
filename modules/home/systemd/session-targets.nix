@@ -11,9 +11,6 @@
   ...
 }:
 
-let
-  hyprlandCfg = config.wayland.windowManager.hyprland;
-in
 {
   key = ./.;
 
@@ -24,42 +21,7 @@ in
   config = lib.mkIf config.tsrk.sessionTargets.enable {
     home.packages = with pkgs; [ systemd-lock-handler ];
 
-    wayland.systemd.target = "wayland-session.target";
-
     systemd.user.targets = {
-      x11-session = {
-        Unit = {
-          Description = "Current X11 Graphical Session";
-          ConditionEnvironment = [
-            "!WAYLAND_DISPLAY"
-            "|XDG_SESSION_TYPE=x11"
-          ];
-          Conflicts = "wayland-session.target";
-          After = [ "graphical-session-pre.target" ];
-          PartOf = [ "graphical-session.target" ];
-          BindsTo = "graphical-session.target";
-        };
-      };
-      wayland-session = {
-        Unit = {
-          Description = "Current Wayland Graphical Session";
-          ConditionEnvironment = [
-            "|XDG_SESSION_TYPE=wayland"
-            "|WAYLAND_DISPLAY"
-          ];
-          Conflicts = "x11-session.target";
-          After = [ "graphical-session-pre.target" ];
-          PartOf = [ "graphical-session.target" ];
-          BindsTo = "graphical-session.target";
-        };
-      };
-      hyprland-session = lib.mkIf (hyprlandCfg.enable && hyprlandCfg.systemd.enable) {
-        Unit = {
-          BindsTo = lib.mkForce [ "wayland-session.target" ];
-          Wants = [ "graphical-session.target" ];
-          After = [ "graphical-session.target" ];
-        };
-      };
       lock = {
         Unit = {
           Conflicts = "unlock.target";
@@ -99,29 +61,6 @@ in
         Install = {
           WantedBy = [ "default.target" ];
         };
-      };
-
-      picom = lib.mkIf config.services.picom.enable {
-        Install.WantedBy = lib.mkForce [ "x11-session.target" ];
-        Unit.PartOf = lib.mkForce [ "x11-session.target" ];
-      };
-      polybar = lib.mkIf config.services.polybar.enable {
-        Unit = {
-          ConditionEnvironment = [
-            "|XDG_SESSION_TYPE=x11"
-            "|!WAYLAND_DISPLAY="
-          ];
-          Requires = [ "x11-session.target" ];
-          After = [ "x11-session.target" ];
-        };
-      };
-      xss-lock = lib.mkIf config.services.screen-locker.enable {
-        Install.WantedBy = lib.mkForce [ "x11-session.target" ];
-        Unit.PartOf = lib.mkForce [ "x11-session.target" ];
-      };
-      xautolock-session = lib.mkIf config.services.screen-locker.xautolock.enable {
-        Install.WantedBy = lib.mkForce [ "x11-session.target" ];
-        Unit.PartOf = lib.mkForce [ "x11-session.target" ];
       };
     };
   };

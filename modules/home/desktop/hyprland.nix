@@ -270,7 +270,6 @@ in
 
   config = lib.mkIf cfg.enable {
     tsrk.sessionTargets.enable = lib.mkDefault true;
-    wayland.systemd.target = lib.mkDefault "hyprland-session.target";
 
     xdg.configFile."uwsm/env-Hyprland" = {
       text = ''

@@ -142,71 +142,6 @@ let
     ]
   );
 
-  teardownTarget = pkgs.writeShellScript "teardown-target" ''
-    systemctl --user stop tray.target & disown
-    systemctl --user stop x11-session.target & disown
-    # Ensure that it is not active when going back to the display manager
-    systemctl --user stop graphical-session.target
-    (loginctl terminate-session $XDG_SESSION_ID) & disown
-  '';
-
-  startupTarget = pkgs.writeShellScript "startup-target" ''
-    systemctl --user reset-failed
-    dbus-update-activation-environment --systemd DISPLAY
-    if systemctl --user is-active x11-session.target; then
-      systemctl --user restart x11-session.target & disown
-      session_pid="$!"
-    else
-      systemctl --user enable --now x11-session.target & disown
-      session_pid="$!"
-    fi
-
-    if systemctl --user is-active tray.target; then
-      systemctl --user restart tray.target & disown
-    else
-      systemctl --user enable --now tray.target & disown
-    fi
-    ${lib.strings.optionalString config.services.darkman.enable ''
-
-      # Restart Darkman, because otherwise the GTK theme is not set
-      if systemctl --user is-active darkman; then
-        systemctl --user restart darkman & disown
-      else
-        systemctl --user enable --now darkman & disown
-      fi
-
-    ''}
-    ${lib.strings.optionalString (config.systemd.user.services ? eww) ''
-
-      # Restart eww because it won't pickup the compositor
-      (
-        sleep 1
-        systemctl --user restart eww${
-          lib.strings.optionalString (config.systemd.user.services ? eww-starter) ''
-
-            systemctl --user restart eww-starter
-          ''
-        }
-      ) & disown
-    ''}
-  '';
-
-  effectiveTeardown =
-    if
-      config.systemd.user.targets ? x11-session && config.systemd.user.targets ? tray
-    then
-      teardownTarget
-    else
-      teardown;
-
-  effectiveStartup =
-    if
-      config.systemd.user.targets ? x11-session && config.systemd.user.targets ? tray
-    then
-      startupTarget
-    else
-      startup;
-
   volumeControl = pkgs.writeShellScript "volume-control" ''
     notifyVolume_() {
       volume="$(${pkgs.pamixer}/bin/pamixer --get-volume)"
@@ -319,7 +254,7 @@ let
           })
           ++ [
             {
-              command = "sh ${effectiveStartup}";
+              command = "sh ${startup}";
               always = true;
               notification = false;
             }
@@ -529,7 +464,7 @@ let
             self.lib.mkIfElse lockTargetsPresent "exec loginctl lock-session"
               ''exec "${lockCommand}"''
           );
-          "${mod}+Shift+e" = config.tsrk.i3.exitPromptCommand effectiveTeardown;
+          "${mod}+Shift+e" = config.tsrk.i3.exitPromptCommand teardown;
 
           "${mod}+Shift+r" = "restart";
           "${mod}+Shift+c" = "reload";
@@ -645,11 +580,31 @@ let
           "-notify 10"
         ];
       };
+
+      systemd.user.services.xautolock-session = {
+        Unit = {
+          ConditionEnvironment = [
+            "|XDG_SESSION_TYPE=x11"
+            "!WAYLAND_DISPLAY"
+          ];
+        };
+      };
+
+      systemd.user.services.xss-lock = {
+        Unit = {
+          ConditionEnvironment = [
+            "|XDG_SESSION_TYPE=x11"
+            "!WAYLAND_DISPLAY"
+          ];
+        };
+      };
     }
+
     (lib.mkIf config.tsrk.i3.epitaRestrictions {
       services.screen-locker.lockCmd = "${pkgs.i3lock}/bin/i3lock -i ${config.tsrk.i3.lockerBackground} -p win";
       services.screen-locker.inactiveInterval = 5;
     })
+
     (lib.mkIf (!config.tsrk.i3.epitaRestrictions) {
       services.betterlockscreen = {
         enable = lib.mkDefault true;

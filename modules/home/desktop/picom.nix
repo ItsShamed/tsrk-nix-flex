@@ -41,6 +41,15 @@ let
     warnings = [
       "tsrk: Picom has been configured with a hard-coded file, completely discarding any configuration made from the Home-Manager module."
     ];
+
+    systemd.user.services.picom = {
+      Unit = {
+        ConditionEnvironment = [
+          "|XDG_SESSION_TYPE=x11"
+          "!WAYLAND_DISPLAY"
+        ];
+      };
+    };
   };
 
   picomCfg = config.services.picom;
