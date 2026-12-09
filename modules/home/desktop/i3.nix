@@ -562,12 +562,13 @@ let
 
     systemd.user.services = {
       setup-betterlockscreen = lib.mkIf (!config.tsrk.i3.epitaRestrictions) {
-        Install = {
-          WantedBy = (
-            self.lib.mkIfElse (config.systemd.user.targets ? x11-session)
-              [ "x11-session.target" ]
-              [ "graphical-session.target" ]
-          );
+        Unit = {
+          Wants = [ "graphical-session.target" ];
+          After = [ "graphical-session.target" ];
+          ConditionEnvironment = [
+            "|XDG_SESSION_TYPE=x11"
+            "!WAYLAND_DISPLAY"
+          ];
         };
 
         Service = {
@@ -615,6 +616,15 @@ let
     })
 
     (lib.mkIf (!config.tsrk.i3.epitaRestrictions) {
+      systemd.user.betterlockscreen = {
+        Unit = {
+          ConditionEnvironment = [
+            "|XDG_SESSION_TYPE=x11"
+            "!WAYLAND_DISPLAY"
+          ];
+        };
+      };
+
       services.betterlockscreen = {
         enable = lib.mkDefault true;
         arguments = [
