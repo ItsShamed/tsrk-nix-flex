@@ -20,6 +20,7 @@
   ./services/virtualisation/containers
   ./services/virtualisation/libvirt.nix
   ./services/wayland/sessions/hyprland.nix
+  ./services/wayland/sessions/niri.nix
   { path = ./services/x11/dipslay-manager/sddm.nix; }
   ./services/x11/keyboard/qwerty-fr.nix
   ./services/x11/amdgpu.nix

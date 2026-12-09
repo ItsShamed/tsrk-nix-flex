@@ -16,6 +16,7 @@
     hyprland
     hyprlock
     awww
+    niri
     waybar
     swayidle
   ];
@@ -24,10 +25,12 @@
     tsrk = {
       hyprland.enable = lib.mkDefault true;
       hyprlock.enable = lib.mkDefault true;
+      niri.enable = lib.mkDefault true;
       awww.enable = lib.mkDefault true;
       waybar.enable = lib.mkDefault true;
       swayidle.enable = lib.mkDefault true;
     };
+
     xdg.configFile."uwsm/env" = {
       text = ''
         # Unset GTK_IM_MODULE for Fcitx to work optimally

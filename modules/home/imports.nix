@@ -19,6 +19,7 @@
   ./desktop/kitty.nix
   ./desktop/mpd.nix
   ./desktop/mopidy.nix
+  { path = ./desktop/niri; }
   { path = ./desktop/pano-scrobbler.nix; }
   ./desktop/picom.nix
   { path = ./desktop/polybar.nix; }

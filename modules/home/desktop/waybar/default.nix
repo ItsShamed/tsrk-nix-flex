@@ -27,8 +27,10 @@ in
           height = 40;
           modules-left = [
             "hyprland/workspaces"
+            "niri/workspaces"
             "hyprland/submap"
             "hyprland/window"
+            "niri/window"
           ];
           modules-center = [ "cava" ];
           modules-right = [
@@ -51,9 +53,13 @@ in
             };
           };
 
+          "niri/workspaces" = {
+            format = "{icon}{id}";
+          };
+
           cava = {
             method = "pipewire";
-            autosens = 0;
+            autosens = 1;
             sensitivity = 11;
             stereo = false;
             higher_cutoff_freq = 7000;

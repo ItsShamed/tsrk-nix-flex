@@ -14,7 +14,9 @@
   imports = [
     self.nixosModules.profile-graphical-base
     self.nixosModules.hyprland
+    self.nixosModules.niri
   ];
 
   tsrk.hyprland.enable = lib.mkDefault true;
+  tsrk.niri.enable = lib.mkDefault true;
 }

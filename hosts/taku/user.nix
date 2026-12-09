@@ -65,6 +65,17 @@ in
     };
   };
 
+  wayland.windowManager.niri.settings = {
+    _children = [
+      {
+        window-rule._children = [
+          { match._props.app-id = "^(Umineko1to4)$"; }
+          { open-floating = true; }
+        ];
+      }
+    ];
+  };
+
   home.packages = with pkgs; [
     tsrkPkgs.doukutsu-rs
     r2modman
