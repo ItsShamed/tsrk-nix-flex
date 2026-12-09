@@ -4,7 +4,12 @@
 
 # SPDX-License-Identifier: MIT
 
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.tsrk.niri;
@@ -21,5 +26,7 @@ in
       enable = lib.mkDefault true;
       useNautilus = lib.mkDefault false;
     };
+
+    environment.systemPackages = with pkgs; [ xwayland-satellite ];
   };
 }
