@@ -230,6 +230,7 @@ binds {
 
     Mod+W { toggle-column-tabbed-display; }
 
+    Mod+Shift+S { screenshot; }
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
