@@ -207,47 +207,6 @@ in
     };
     wireplumber = {
       enable = true;
-      configs = {
-        # Hides the virtual nodes that link to the actual i/o nodes bc it's
-        # kinda stupid to let other Pipewire clients to get access to those
-        # excpet for qpwgraph which is useful to debug this kind of stuff
-        "10-hide-18i8-mapping-internal-virtual" = {
-          "access.permission-managers" = [
-            {
-              name = "18i8_internal_virtual_hider";
-              rules = [
-                {
-                  matches = [
-                    {
-                      "media.class" = "Stream/Output/Audio";
-                      "node.virtual" = "true";
-                      "target.object" = "~alsa_output\\.usb-Focusrite_Scarlett_18i8.*";
-                    }
-                    {
-                      "media.class" = "Stream/Input/Audio";
-                      "node.virtual" = "true";
-                      "target.object" = "~alsa_input\\.usb-Focusrite_Scarlett_18i8.*";
-                    }
-                  ];
-                  actions.set-permissions = "-";
-                }
-              ];
-            }
-          ];
-          "access.rules" = [
-            {
-              matches = [
-                { "application.name" = "!~\\.?qpwgraph(-wrapped)?"; }
-              ];
-              actions = {
-                update-props = {
-                  permission_manager_name = "18i8_internal_virtual_hider";
-                };
-              };
-            }
-          ];
-        };
-      };
     };
   };
 }
