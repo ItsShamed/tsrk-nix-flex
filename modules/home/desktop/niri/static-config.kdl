@@ -211,9 +211,7 @@ binds {
     Mod+Ctrl+R { reset-window-height; }
 
     Mod+F { fullscreen-window; }
-    Mod+Shift+F { maximize-window-to-edges; }
-
-    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+Shift+F { expand-column-to-available-width; }
 
     Mod+C { center-column; }
 
