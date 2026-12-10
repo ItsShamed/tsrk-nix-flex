@@ -27,7 +27,6 @@ in
           height = 40;
           modules-left = [
             "hyprland/workspaces"
-            "niri/workspaces"
             "hyprland/submap"
             "hyprland/window"
             "niri/window"
