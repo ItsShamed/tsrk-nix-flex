@@ -4,16 +4,25 @@
 
 # SPDX-License-Identifier: MIT
 
-{ config, lib, ... }:
+{ self, ... }:
+
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
-  qwerty-fr = builtins.fetchGit {
-    url = "https://github.com/qwerty-fr/qwerty-fr.git";
-    rev = "3ac6e889a46e0c0aad44df2a0d23b3d8fe1257d5";
-    ref = "refs/tags/v0.7.2";
+  xkb_patched = pkgs.qwerty-fr.xkeyboard-config.override {
+    xkeyboard-config = pkgs.xkeyboard-config_custom {
+      layouts = config.services.xserver.xkb.extraLayouts;
+    };
   };
 in
 {
+  imports = [ self.nixosModules.overlay-qwerty-fr ];
+
   options = {
     tsrk.qwerty-fr = {
       enable = lib.options.mkEnableOption "the French QWERTY keyboard layout";
@@ -21,18 +30,11 @@ in
   };
 
   config = lib.mkIf config.tsrk.qwerty-fr.enable {
-    services.xserver.xkb.extraLayouts.us_qwerty-fr = {
-      description = "QWERTY-based layout. Type EU languages, greek, math, currencies, and more!";
-      languages = [
-        "eng"
-        "fra"
-        "deu"
-        "spa"
-        "grc"
-      ];
-      symbolsFile = "${qwerty-fr}/linux/us_qwerty-fr";
-    };
+    services.xserver.xkb.dir = lib.mkOverride 999 "${xkb_patched}/etc/X11/xkb";
 
-    services.xserver.xkb.layout = "us_qwerty-fr";
+    services.xserver.xkb = {
+      layout = "us";
+      variant = lib.mkDefault "qwerty-fr";
+    };
   };
 }

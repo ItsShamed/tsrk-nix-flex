@@ -53,4 +53,7 @@
   rofi-themes-collection = ./data/themes/rofi-themes-collection;
 
   modern-minimal-ui-sounds = ./data/themes/modern-minimal-ui-sounds;
+
+  ### LAYOUTS
+  qwerty-fr = ./data/layouts/qwerty-fr;
 }

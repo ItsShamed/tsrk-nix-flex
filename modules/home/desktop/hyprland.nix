@@ -447,6 +447,8 @@ in
             repeat_rate = 45;
             repeat_delay = 244;
             touchpad.natural_scroll = true;
+            kb_layout = "us";
+            kb_variant = "qwerty-fr";
           };
           binds.drag_threshold = 5;
 

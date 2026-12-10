@@ -30,10 +30,10 @@
       enable = true;
       groups = {
         "FR-dev/JP" = {
-          defaultLayout = "us_qwerty-fr";
+          defaultLayout = "us";
           defaultInputMethod = "mozc";
           items = {
-            keyboard-us_qwerty-fr = "";
+            keyboard-us-qwerty-fr = "";
             mozc = "";
           };
         };

@@ -9,8 +9,8 @@
 input {
     keyboard {
         xkb {
-            layout "us_qwerty"
-            options "lv3:ralt_switch"
+            layout "us"
+            variant "qwerty-fr"
         }
         repeat-delay 244
         repeat-rate 45
