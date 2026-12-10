@@ -68,6 +68,10 @@ let
       fi
     fi
   '';
+
+  terminate = pkgs.writeShellScript "terminate-wrapper" ''
+    exec niri msg action quit
+  '';
 in
 {
   imports = with self.homeManagerModules; [ session-targets ];
@@ -112,6 +116,24 @@ in
               )
             ];
           };
+
+          "Mod+Shift+E" =
+            if config.programs.rofi.enable then
+              {
+                _props.hotkey-overlay-title = "Power Menu";
+                spawn = [
+                  "rofi"
+                  "-show"
+                  "p"
+                  "-modi"
+                  "p:rofi-power-menu --logout ${terminate}"
+                ];
+              }
+            else
+              {
+                _props.hotkey-overlay-title = "Shut down";
+                quit = { };
+              };
         };
       };
     };
