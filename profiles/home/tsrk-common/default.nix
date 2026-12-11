@@ -4,7 +4,7 @@
 
 # SPDX-License-Identifier: MIT
 
-{ self, ... }:
+{ self, inputs, ... }:
 
 {
   pkgs,
@@ -13,6 +13,10 @@
   ...
 }:
 
+let
+  pano-scrobbler =
+    inputs.pano-scrobbler.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
 {
   key = ./.;
 
@@ -20,12 +24,10 @@
     fcitx5
     mpd
     profile-x11
-    pano-scrobbler
   ];
 
   tsrk = {
     mpd.enable = true;
-    pano-scrobbler.enable = true;
     fcitx5 = {
       enable = true;
       groups = {
@@ -181,6 +183,7 @@
     tor
     tor-browser
     godotPackages_4_7.godot-mono
+    pano-scrobbler
   ];
 
   programs.cava = {
@@ -216,4 +219,5 @@
     "$GOPATH/bin"
     "$HOME/go/bin"
   ];
+
 }

@@ -20,7 +20,6 @@
   ./desktop/mpd.nix
   ./desktop/mopidy.nix
   { path = ./desktop/niri; }
-  { path = ./desktop/pano-scrobbler.nix; }
   ./desktop/picom.nix
   { path = ./desktop/polybar.nix; }
   { path = ./desktop/rofi.nix; }
