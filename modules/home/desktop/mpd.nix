@@ -17,20 +17,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    services.mpd-discord-rpc = {
-      enable = lib.mkDefault true;
-      settings = {
-        hosts = [ "localhost:6600" ];
-        format = {
-          id = 1454899796941869191;
-          details = "$title";
-          state = "$artist";
-          large_text = "$album";
-          small_image = "https://www.musicpd.org/logo.png";
-        };
-        Bling.mmkeys = lib.mkDefault true;
-      };
-    };
     services.mpdris2 = {
       enable = lib.mkDefault true;
     };
