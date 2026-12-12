@@ -31,6 +31,7 @@ in
 
   config = lib.mkIf config.tsrk.qwerty-fr.enable {
     services.xserver.xkb.dir = lib.mkOverride 999 "${xkb_patched}/etc/X11/xkb";
+    environment.sessionVariables.XKB_CONFIG_ROOT = lib.mkOverride 999 config.services.xserver.xkb.dir;
 
     services.xserver.xkb = {
       layout = "us";
