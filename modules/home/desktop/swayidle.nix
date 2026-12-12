@@ -25,7 +25,7 @@ in
     services.swayidle = {
       enable = lib.mkDefault true;
       events = {
-        lock = "${lib.getExe' pkgs.procps "pidof"} hyprland || ${lib.getExe config.programs.hyprlock.package}";
+        lock = "${lib.getExe' pkgs.procps "pidof"} hyprlock || ${lib.getExe config.programs.hyprlock.package}";
         before-sleep = "loginctl lock-session";
       };
       timeouts = [
