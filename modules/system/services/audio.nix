@@ -108,6 +108,14 @@ in
             value = "99999";
           }
         ];
+
+        services.udev.packages = [
+          (pkgs.writeTextDir "etc/udev/rules.d/50-rt-audio.rules" ''
+            KERNEL=="rtc0", GROUP="audio"
+            KERNEL=="hpet", GROUP="audio"
+            DEVPATH=="/devices/virtual/misc/cpu_dma_latency", OWNER="root", GROUP="audio", MODE="0660"
+          '')
+        ];
       })
       (lib.mkIf cfg.enableFFADO {
         environment.systemPackages = [
