@@ -116,6 +116,8 @@ in
             DEVPATH=="/devices/virtual/misc/cpu_dma_latency", OWNER="root", GROUP="audio", MODE="0660"
           '')
         ];
+
+        services.das_watchdog.enable = lib.mkDefault true;
       })
       (lib.mkIf cfg.enableFFADO {
         environment.systemPackages = [
