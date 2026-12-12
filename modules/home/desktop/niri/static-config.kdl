@@ -30,6 +30,8 @@ layout {
     gaps 10
     center-focused-column "on-overflow"
 
+    default-column-width {}
+
     focus-ring {
         off
     }
