@@ -18,6 +18,10 @@ input {
     warp-mouse-to-focus
 }
 
+environment {
+    GDK_BACKEND "wayland,x11,*"
+}
+
 cursor {
     xcursor-size 48
 }

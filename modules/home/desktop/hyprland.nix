@@ -282,6 +282,8 @@ in
           export XDG_CURRENT_DESKTOP=Hyprland
         fi
 
+        export GDK_BACKEND='wayland,x11,*'
+
         # Extra environment variables
         ${cfg.uwsm.extraEnv}
       '';
