@@ -50,41 +50,43 @@ in
     services.darkman = {
       darkModeScripts.awww = ''
         export AWWW_TRANSITION=top
-        AWWW_SOCKET_PATH="$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY-awww-daemon.sock"
         MAX_ATTEMPTS=10
         attempt=0
 
-        while (! [ -S "$AWWW_SOCKET_PATH" ]) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
-            echo "Waiting for AWWW socket to appear... ($((MAX_ATTEMPTS - attempt)) attempts remaining)"
+        do_awww() {
+            ${lib.getExe awwwCfg.package} img ${cfg.backgrounds.dark}
+        }
+
+        while (! do_awww) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
+            echo "Failed to set AWWW wallpaper, retrying... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
             sleep 1
             attempt="$((attempt + 1))"
         done
 
         if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
-            echo "AWWW socket did not appear at $AWWW_SOCKET_PATH" >&2
+            echo "Failed to set AWWW, wallpaper" >&2
             exit 1
         fi
-
-        ${lib.getExe awwwCfg.package} img ${cfg.backgrounds.dark}
       '';
       lightModeScripts.awww = ''
         export AWWW_TRANSITION=bottom
-        AWWW_SOCKET_PATH="$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY-awww-daemon.socket"
         MAX_ATTEMPTS=10
         attempt=0
 
-        while (! [ -S "$AWWW_SOCKET_PATH" ]) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
-            echo "Waiting for AWWW socket to appear... ($((MAX_ATTEMPTS - attempt)) attempts remaining)"
+        do_awww() {
+            ${lib.getExe awwwCfg.package} img ${cfg.backgrounds.light}
+        }
+
+        while (! do_awww) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
+            echo "Failed to set AWWW wallpaper, retrying... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
             sleep 1
             attempt="$((attempt + 1))"
         done
 
         if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
-            echo "AWWW socket did not appear at $AWWW_SOCKET_PATH" >&2
+            echo "Failed to set AWWW, wallpaper" >&2
             exit 1
         fi
-
-        ${lib.getExe awwwCfg.package} img ${cfg.backgrounds.light}
       '';
     };
   };
