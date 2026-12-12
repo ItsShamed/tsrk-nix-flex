@@ -46,7 +46,7 @@ in
         {
           timeout = 500;
           command = "hyprctl dispatch dpms off || niri msg action power-off-monitors || true";
-          resumeCommand = "hyprctl dispatch dpms on || true";
+          resumeCommand = "hyprctl dispatch dpms on || niri msg action power-on-monitors || true";
         }
       ];
     };
