@@ -42,7 +42,6 @@ layout {
 
 prefer-no-csd
 
-spawn-at-startup "systemctl" "--user" "start" "wayland-session.target"
 spawn-at-startup "niriusd" // it's not a serious program name come on
 screenshot-path "~/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S-niri.png"
 
