@@ -50,5 +50,19 @@ in
         }
       ];
     };
+
+    systemd.user.services.swayidle = {
+      Service = {
+        Environment = lib.mkOverride 99 [
+          "PATH=${config.home.profileDirectory}/bin:${
+            lib.makeBinPath [
+              pkgs.bash
+              pkgs.coreutils
+              pkgs.systemd
+            ]
+          }"
+        ];
+      };
+    };
   };
 }
