@@ -34,6 +34,7 @@
     };
 
     nixos-hardware.url = "nixos-hardware";
+    nix-cachyos.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     home-manager = {
       url = "home-manager/release-26.11";
