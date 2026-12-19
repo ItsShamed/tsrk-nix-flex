@@ -47,85 +47,62 @@ in
       cfg.backgrounds.default
     ];
 
-    services.darkman = {
-      darkModeScripts.awww = ''
-        export AWWW_TRANSITION=top
-        MAX_ATTEMPTS=10
-        attempt=0
+    services.darkman =
+      let
+        script = transition: bg: ''
+          export AWWW_TRANSITION=${transition}
+          MAX_ATTEMPTS=10
+          attempt=0
 
-        get_first_display() {
-            maybe_wayland_display="$(find $XDG_RUNTIME_DIR \
-                -maxdepth 1 \
-                -type s \
-                -name 'wayland-*' \
-                \! -name 'wayland-*-awww-daemon.sock')"
-            [ -n "$maybe_wayland_display" ] && export WAYLAND_DISPLAY="$maybe_wayland_display"
-        }
+          get_first_display() {
+              maybe_wayland_socket="$(find $XDG_RUNTIME_DIR \
+                  -maxdepth 1 \
+                  -type s \
+                  -name 'wayland-*' \
+                  \! -name 'wayland-*-awww-daemon.sock' | head -n 1)"
+              maybe_wayland_display="$(basename "$maybe_wayland_socket")"
+              if [ -z "$maybe_wayland_display" ]; then
+                return 1
+              fi
 
-        check_wayland() {
-            [ -n "$WAYLAND_DISPLAY" ] || get_first_display
-        }
+              echo "set WAYLAND_DISPLAY to $maybe_wayland_display"
+              export WAYLAND_DISPLAY="$maybe_wayland_display"
+          }
 
-        do_awww() {
-            ${lib.getExe awwwCfg.package} img ${cfg.backgrounds.dark}
-        }
+          do_awww() {
+              ${lib.getExe awwwCfg.package} img ${bg}
+          }
 
-        while (! check_wayland) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
-            echo "Waiting for Wayland Display... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
-            sleep 1
-            attempt="$((attempt + 1))"
-        done
+          while [ -z "$WAYLAND_DISPLAY" ] && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
+              get_first_display
 
-        while (! do_awww) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
-            echo "Failed to set AWWW wallpaper, retrying... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
-            sleep 1
-            attempt="$((attempt + 1))"
-        done
+              if [ -n "$WAYLAND_DISPLAY" ]; then
+                  break
+              fi
 
-        if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
-            echo "Failed to set AWWW, wallpaper" >&2
-            exit 1
-        fi
-      '';
-      lightModeScripts.awww = ''
-        export AWWW_TRANSITION=bottom
-        MAX_ATTEMPTS=10
-        attempt=0
+              echo "Waiting for Wayland Display... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
+              sleep 1
+              attempt="$((attempt + 1))"
+          done
 
-        get_first_display() {
-            maybe_wayland_display="$(find $XDG_RUNTIME_DIR \
-                -maxdepth 1 \
-                -type s \
-                -name 'wayland-*' \
-                \! -name 'wayland-*-awww-daemon.sock')"
-            [ -n "$maybe_wayland_display" ] && export WAYLAND_DISPLAY="$maybe_wayland_display"
-        }
+          echo "using WAYLAND_DISPLAY: $WAYLAND_DISPLAY"
 
-        check_wayland() {
-            [ -n "$WAYLAND_DISPLAY" ] || get_first_display
-        }
+          while (! do_awww) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
+              echo "Failed to set AWWW wallpaper, retrying... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
+              sleep 1
+              attempt="$((attempt + 1))"
+          done
 
-        do_awww() {
-            ${lib.getExe awwwCfg.package} img ${cfg.backgrounds.light}
-        }
-
-        while (! check_wayland) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
-            echo "Waiting for Wayland Display... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
-            sleep 1
-            attempt="$((attempt + 1))"
-        done
-
-        while (! do_awww) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
-            echo "Failed to set AWWW wallpaper, retrying... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
-            sleep 1
-            attempt="$((attempt + 1))"
-        done
-
-        if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
-            echo "Failed to set AWWW, wallpaper" >&2
-            exit 1
-        fi
-      '';
-    };
+          if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
+              echo "Failed to set AWWW, wallpaper" >&2
+              exit 1
+          fi
+        '';
+      in
+      {
+        # there's some lewd joke to make here idk
+        darkModeScripts.awww = script "top" cfg.backgrounds.dark;
+        lightModeScripts.awww = script "bottom" cfg.backgrounds.light;
+      };
   };
 }
