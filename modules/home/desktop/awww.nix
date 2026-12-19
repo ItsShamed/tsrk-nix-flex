@@ -113,6 +113,7 @@ in
             echo "Waiting for Wayland Display... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
             sleep 1
             attempt="$((attempt + 1))"
+        done
 
         while (! do_awww) && [ "$attempt" -lt "$MAX_ATTEMPTS" ]; do
             echo "Failed to set AWWW wallpaper, retrying... ($((MAX_ATTEMPTS - attempt)) attempts remaining)" >&2
