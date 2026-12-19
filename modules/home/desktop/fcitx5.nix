@@ -244,5 +244,21 @@ in
         };
       };
     };
+
+    gtk = {
+      gtk2.extraConfig = ''
+        gtk-im-module = "fcitx"
+      '';
+      gtk3.extraConfig = {
+        gtk-im-module = "fcitx";
+      };
+      gtk4.extraConfig = {
+        gtk-im-module = "fcitx";
+      };
+    };
+
+    services.xsettingsd.settings = {
+      "Gtk/IMModule" = "fcitx";
+    };
   };
 }

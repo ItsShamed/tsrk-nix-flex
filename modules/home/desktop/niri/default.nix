@@ -82,86 +82,100 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable {
-    tsrk.sessionTargets.enable = lib.mkDefault true;
+  config = lib.mkIf cfg.enable (
+    lib.mkMerge [
+      {
+        tsrk.sessionTargets.enable = lib.mkDefault true;
 
-    wayland.windowManager.niri = {
-      enable = lib.mkDefault true;
-      # Systemd package should be installed in system-wide configuration
-      systemd.enable = !(nixosConfig.programs.niri.enable or false);
-      extraConfig = lib.mkBefore ''include "${./static-config.kdl}"'';
-      settings = {
-        binds = {
-          "Mod+Return" = {
-            _props.hotkey-overlay-title = "Open Terminal: kitty";
-            spawn = [
-              "${launch}"
-              "${lib.getExe config.programs.kitty.package}"
-            ];
-          };
-
-          "Mod+D" = {
-            _props.hotkey-overlay-title = "Launch a program";
-            spawn = lib.flatten [
-              "${menu}"
-              (
-                if config.programs.rofi.enable then
-                  [
-                    "rofi"
-                    "-show"
-                    "drun"
-                  ]
-                else
-                  "${lib.getExe' pkgs.bemenu "bemenu-run"}"
-              )
-            ];
-          };
-
-          "Mod+Shift+E" =
-            if config.programs.rofi.enable then
-              {
-                _props.hotkey-overlay-title = "Power Menu";
+        wayland.windowManager.niri = {
+          enable = lib.mkDefault true;
+          # Systemd package should be installed in system-wide configuration
+          systemd.enable = !(nixosConfig.programs.niri.enable or false);
+          extraConfig = lib.mkBefore ''include "${./static-config.kdl}"'';
+          settings = {
+            binds = {
+              "Mod+Return" = {
+                _props.hotkey-overlay-title = "Open Terminal: kitty";
                 spawn = [
-                  "rofi"
-                  "-show"
-                  "p"
-                  "-modi"
-                  "p:rofi-power-menu --logout ${terminate}"
+                  "${launch}"
+                  "${lib.getExe config.programs.kitty.package}"
                 ];
-              }
-            else
-              {
-                _props.hotkey-overlay-title = "Shut down";
-                quit = { };
               };
-        };
-      };
-    };
 
-    specialisation = {
-      light.configuration = {
-        wayland.windowManager.niri.settings = {
-          layout.border = {
-            inactive-color = "#e1e2e7";
-            active-color = "#3760bf";
-            urgent-color = "#c64343";
+              "Mod+D" = {
+                _props.hotkey-overlay-title = "Launch a program";
+                spawn = lib.flatten [
+                  "${menu}"
+                  (
+                    if config.programs.rofi.enable then
+                      [
+                        "rofi"
+                        "-show"
+                        "drun"
+                      ]
+                    else
+                      "${lib.getExe' pkgs.bemenu "bemenu-run"}"
+                  )
+                ];
+              };
+
+              "Mod+Shift+E" =
+                if config.programs.rofi.enable then
+                  {
+                    _props.hotkey-overlay-title = "Power Menu";
+                    spawn = [
+                      "rofi"
+                      "-show"
+                      "p"
+                      "-modi"
+                      "p:rofi-power-menu --logout ${terminate}"
+                    ];
+                  }
+                else
+                  {
+                    _props.hotkey-overlay-title = "Shut down";
+                    quit = { };
+                  };
+            };
           };
         };
-      };
-      dark.configuration = {
-        wayland.windowManager.niri.settings = {
-          layout.border = {
-            inactive-color = "#24283b";
-            active-color = "#c0caf5";
-            urgent-color = "#db4b4b";
+
+        specialisation = {
+          light.configuration = {
+            wayland.windowManager.niri.settings = {
+              layout.border = {
+                inactive-color = "#e1e2e7";
+                active-color = "#3760bf";
+                urgent-color = "#c64343";
+              };
+            };
+          };
+          dark.configuration = {
+            wayland.windowManager.niri.settings = {
+              layout.border = {
+                inactive-color = "#24283b";
+                active-color = "#c0caf5";
+                urgent-color = "#db4b4b";
+              };
+            };
           };
         };
-      };
-    };
 
-    home.packages = with pkgs; [
-      # Pornelius Hubert
-      nirius
-    ];
-  };
+        home.packages = with pkgs; [
+          # Pornelius Hubert
+          nirius
+        ];
+      }
+      (lib.mkIf
+        (config.i18n.inputMethod.enable && config.i18n.inputMethod.type == "fcitx5")
+        {
+          wayland.windowManager.niri.settings = {
+            environment = {
+              GTK_IM_MODULE = null;
+            };
+          };
+        }
+      )
+    ]
+  );
 }
