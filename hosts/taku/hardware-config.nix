@@ -38,7 +38,7 @@
     "ntsync"
   ];
 
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lto-zen4;
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts-lto-zen4;
 
   boot.kernelParams =
     (lib.optionals config.boot.plymouth.enable [
