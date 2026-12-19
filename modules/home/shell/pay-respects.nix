@@ -4,7 +4,12 @@
 
 # SPDX-License-Identifier: MIT
 
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.tsrk.shell.pay-respects;
@@ -23,5 +28,8 @@ in
       enableZshIntegration = lib.mkDefault true;
       enableNushellIntegration = lib.mkDefault true;
     };
+
+    # channel friendly and seems lightweight and more simple
+    home.packages = with pkgs; [ nix-search ];
   };
 }
